@@ -13,7 +13,7 @@ spec:
     path: nginx
   destination:
     name: in-cluster
-    namespace: default
+    namespace: nginx
   syncPolicy:
     automated:
       prune: true
