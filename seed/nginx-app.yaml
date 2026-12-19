@@ -1,21 +1,16 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: nginx-server
+  name: nginx-app
   namespace: argocd
-  # Ensures child resources are deleted if you remove this file from Git
   finalizers:
     - resources-finalizer.argocd.argoproj.io
 spec:
   project: default
   source:
-    repoURL: https://bitnami.com
-    chart: nginx
-    targetRevision: "*"
-    helm:
-      parameters:
-        - name: service.type
-          value: ClusterIP
+    repoURL: https://github.com<YOUR_USERNAME>/<YOUR_REPO>.git
+    targetRevision: HEAD
+    path: nginx
   destination:
     server: https://default.svc
     namespace: default
