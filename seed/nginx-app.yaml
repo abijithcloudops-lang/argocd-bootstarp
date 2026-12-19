@@ -15,6 +15,7 @@ spec:
     name: in-cluster
     namespace: nginx
   syncPolicy:
+    - CreateNamespace=true
     automated:
       prune: true
       selfHeal: true
